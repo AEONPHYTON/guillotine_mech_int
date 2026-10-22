@@ -4,6 +4,18 @@ gpt2-small:
   n_layers: 12
   vocab_size: 50257
 
+gpt2-medium:
+  hf_id: gpt2-medium
+  hidden_dim: 1024
+  n_layers: 24
+  vocab_size: 50257
+
+gpt2-large:
+  hf_id: gpt2-large
+  hidden_dim: 1280
+  n_layers: 36
+  vocab_size: 50257
+
 gpt2-xl:
   hf_id: gpt2-xl
   hidden_dim: 1600

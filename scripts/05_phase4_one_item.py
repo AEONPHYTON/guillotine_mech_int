@@ -13,6 +13,7 @@ committed (design sections 6 and 8, Phase 4):
 Usage (project root, venv active, GPU free):
     python scripts/05_phase4_one_item.py --model gpt2-xl
     python scripts/05_phase4_one_item.py --model gemma-2-2b --c3
+    python scripts/05_phase4_one_item.py --model gpt2-large          # any model listed in sampling.micro_batch
     python scripts/05_phase4_one_item.py --model gemma-2-2b --item guillo_05 --keep
 
 Output goes to outputs/phase4_test/<model>/ (never to the production folders) and a report.json.
@@ -130,7 +131,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", type=Path, default=Path("."))
     ap.add_argument("--config", type=Path, default=Path("config/study2.yaml"))
-    ap.add_argument("--model", default="gpt2-xl", choices=["gpt2-xl", "gemma-2-2b"])
+    ap.add_argument("--model", default="gpt2-xl", help="any model with an entry in config sampling.micro_batch")
     ap.add_argument("--item", default="guillo_01")
     ap.add_argument("--category", default="guillotine")
     ap.add_argument("--device", default="cuda")
@@ -151,6 +152,8 @@ def main() -> None:
     demos = [next(d for d in demos_all if d["demo_id"] == i) for i in order]
     items = {it["prompt_id"]: it for it in load_items(args.root / cfg["items"]["files"][args.category])}
     item = items[args.item]
+    if args.model not in cfg["sampling"]["micro_batch"]:
+        raise SystemExit(f"{args.model} has no entry in sampling.micro_batch of {args.config}: add one (provisional value) first.")
     micro = args.micro_batch or cfg["sampling"]["micro_batch"][args.model]
 
     out_root = args.root / args.out / args.model

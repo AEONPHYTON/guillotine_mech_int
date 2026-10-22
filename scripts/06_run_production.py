@@ -67,6 +67,11 @@ def main() -> None:
         items = {c: v[:args.limit_items] for c, v in items.items()}
     n_total = sum(len(v) for v in items.values())
 
+    # Fail now, not hours into a chained run: every requested model needs its micro-batch declared.
+    missing = [m for m in args.models if not args.micro_batch and m not in cfg["sampling"]["micro_batch"]]
+    if missing:
+        raise SystemExit(f"No sampling.micro_batch entry in {args.config} for: {missing}. Nothing was started.")
+
     from transformer_lens import HookedTransformer
 
     exit_code = 0

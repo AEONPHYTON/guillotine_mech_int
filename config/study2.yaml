@@ -16,9 +16,16 @@ models:
   wave1: [gpt2-xl, gemma-2-2b]
   # wave 2 (scaling series) only after wave 1 is analysed; each model needs a stated question
   wave2_candidates: [gpt2-small, gpt2-medium, gpt2-large]
+  # 2026-10-22 (deviazioni.md): GENERATION of the GPT-2 series is anticipated to use idle machine time; ANALYSIS still waits for wave 1.
+  wave2_generation_anticipated: [gpt2-large, gpt2-medium, gpt2-small]
+  # pythia-2.8b: tested with scripts/05 only; not part of any chained run until that test passes and a question is stated
 
 precision:               # one precision for extraction AND sampling (keeps analytic/empirical comparison clean)
   gpt2-xl: float32
+  gpt2-small: float32
+  gpt2-medium: float32
+  gpt2-large: float32
+  pythia-2.8b: float32   # test only (see models.wave2_generation_anticipated)
   gemma-2-2b: float32    # ~10.4 GB weights: fits in 16 GB; bf16 only for >=6.9B models, declared when used
 
 prompt:
@@ -36,6 +43,10 @@ sampling:
   batch_size: 100        # rows of one cell = n_iterations; the cell is the unit of seeds and of the analytic comparison
   micro_batch:           # PROVISIONAL (to be set from scripts/05 output): rows per forward pass inside a cell. Recorded in every output; a different value can change the last bits of a logit (check C9)
     gpt2-xl: 50          # MEASURED 2026-10-22 (scripts/05): 0.61 s per wide cell, 10.5 GB peak; 100 rows took 10 s and 13.8 GB (memory pressure), 25 rows 0.96 s
+    gpt2-large: 50       # MEASURED 2026-10-22 (scripts/05): 0.44 s per cell, 5.8 GB peak; rows identical for micro-batch 25/50/100 (C9)
+    gpt2-medium: 50      # MEASURED 2026-10-22: 0.31 s per cell, 3.0 GB peak; C9 identical
+    gpt2-small: 50       # MEASURED 2026-10-22: 0.21 s per cell, 1.3 GB peak; C9 identical
+    pythia-2.8b: 50      # NOT USABLE YET: TransformerLens fails to load it (see deviazioni.md)
     gemma-2-2b: 50       # PROVISIONAL: 100 rows peaked at 17.8 GB on a 16 GB card (spilling to system memory); to be re-measured after the nucleus speed-up
   per_row_generator: true   # torch.Generator seeded per row from SeedManager (64 bit)
   stop_on_eos: false     # fixed-length generation
