@@ -1,9 +1,9 @@
 # Studio 2 — Guillotine: guardare dentro i modelli
 ## Disegno, decisioni, controlli, starter pack e promemoria per Claude
 
-> Versione: **v0.2 — 22 ottobre 2026 (sera)**: disegno + esiti delle Fasi 1–3 (pilota chiuso). La v0.1 era la bozza del mattino.
+> Versione: **v0.3 — 22 ottobre 2026 (pomeriggio inoltrato)**: disegno + esiti delle Fasi 1–3 (pilota chiuso) + codice della Fase 4 scritto e provato su un mini-modello. v0.2 = pilota; v0.1 = bozza del mattino.
 > Autori: Luca A. Bianchini, con Claude
-> Stato: **disegno approvato da Luca per punti (colonna "Stato" della sez. 5); pilota chiuso; prossimo passo = Fase 4 (codice di produzione).** Cosa resta aperto: sez. 16 e `docs/PILOTA_risultati_e_scelte_fase4.md`.
+> Stato: **disegno approvato da Luca per punti (colonna "Stato" della sez. 5); pilota chiuso; Fase 4: codice scritto, da eseguire su GPU con `scripts/05_phase4_one_item.py` (nessun risultato ancora).** Cosa resta aperto: sez. 16 e `docs/PILOTA_risultati_e_scelte_fase4.md`.
 > Questo file è anche la "pre-registrazione" dello studio: le ipotesi e i criteri qui sotto vanno fissati *prima* di vedere i dati nuovi. Ogni scostamento successivo si annota in `docs/deviazioni.md` con data e motivo.
 > **[v0.2] Cosa è cambiato dopo aver visto i dati del pilota** è marcato con **[v0.2]** e ha una riga in `deviazioni.md`. Il pilota è *dato di sviluppo*: le ipotesi confermative (H2–H6), l'accuratezza per item e la correlazione con l'articolo 1 **non sono state calcolate né viste**.
 
@@ -15,7 +15,7 @@
 2. La sezione 11 contiene i comandi per creare la cartella nuova; la 12 i **file pronti da copiare**; la 13 dice cosa riprendere dal vecchio progetto.
 3. La sezione 15 è il **promemoria per Claude**: serve a riprendere il lavoro in una conversazione nuova senza perdere il filo.
 4. Esiti dettagliati del pilota e scelte per la Fase 4: `docs/PILOTA_risultati_e_scelte_fase4.md` (numeri, tabelle, rischi).
-5. Convenzione: **[V]** = verificato direttamente (codice o dati letti), **[D]** = deciso (da Luca), **[P]** = proposta mia non ancora confermata, **[?]** = ipotesi o cosa ancora da verificare, **[v0.2]** = aggiunto o modificato il 22/10 sera.
+5. Convenzione: **[V]** = verificato direttamente (codice o dati letti), **[D]** = deciso (da Luca), **[P]** = proposta mia non ancora confermata, **[?]** = ipotesi o cosa ancora da verificare, **[v0.2]** = aggiunto o modificato dopo il pilota; **[v0.3]** = aggiunto con la Fase 4.
 
 ---
 
@@ -165,6 +165,32 @@ Cosa **non** si può fare dopo: interventi durante la forward pass (ablation, st
 - **Metadati obbligatori in ogni file:** hash git, versioni delle librerie, dtype, device, `seed_master`, testo del prompt, tokenizzazione.
 - **Checkpoint:** chiave `modello__variante__categoria__item`; `mark_done` solo dopo la chiusura di tutti i file dell'unità.
 
+### 4.8 Implementazione della Fase 4 [v0.3]
+Codice nuovo (tutto in inglese, nel repo): `guillomi/sampling.py` (griglia da 151 celle; **un'unica** `transform_logits` per T/top_p, usata sia dal campionatore sia dall'analitico M3, fissata da test contro l'implementazione numpy dello Studio 1), `generation.py` (campionatore a batch con KV cache), `extraction.py`, `storage.py` (scritture atomiche, controlli di completezza), `pipeline.py` (`ItemRunner`); script `05_phase4_one_item.py` (prova su un item) e `06_run_production.py` (corsa completa); test `test_sampling.py`, `test_storage.py`, `test_pipeline_resume.py`.
+
+**Come funziona (e perché):**
+- *Estrazione:* un forward pass per item con tutti gli hook di `study2.yaml` per ogni layer e posizione, float32, in `outputs/activations/{modello}/{variante}/{item}.h5`. Contiene anche `logits_last` (come emessi dal modello, softcap incluso), per ogni variante di soluzione la log-prob teacher-forced (M1, anche multi-token), rank e log-prob del primo token all'uscita **e a ogni layer** (logit lens: M2 si deriva dai rank), e i metadati (hash git, versioni, testo del prompt, `tl_processing`).
+- *Campionamento:* il primo token si estrae da `transform_logits(logits_last)`, una volta per cella e per 100 righe; i token 2–5 richiedono un forward pass per riga con la KV cache del prompt copiata sul batch. Un `torch.Generator` per riga, seed a 64 bit dalla chiave `(modello, variante, categoria, item, T, top_p, top_k, iterazione)`. `micro_batch` = righe per forward pass dentro la cella (gpt2-xl 50, misurato; Gemma 50, provvisorio), registrato in ogni output; la sua influenza sugli ultimi bit dei logit si **misura** (C9). Modalità `full` (ricalcolo completo) esiste solo come riferimento per verificare la KV cache.
+- *Ripresa dopo interruzione:* (1) niente viene scritto col nome definitivo prima di essere finito (file `.tmp` + rinomina atomica); (2) un file è creduto solo dopo un controllo: HDF5 con attributo `complete` scritto per ultimo, Parquet con il numero di righe atteso; (3) l'unità minima salvata è il **blocco di temperatura** (1000 righe; T = 0 da sola), quindi un'interruzione perde al massimo un blocco di un item; (4) il tracker dei checkpoint è solo un indice: se dice "fatto" ma i file mancano o sono danneggiati, l'item si rifà. Provato: un Ctrl-C simulato a metà item, rilancio, file finale **identico** (token e checksum) a una corsa non interrotta.
+- *Verifiche del codice* (`05`): A estrazione e tempi, B tempi del campionatore e VRAM per micro-batch, C KV cache contro ricalcolo completo, D C9, E C8 (10.000 estrazioni contro la distribuzione analitica, copertura binomiale al 95% e nessuna estrazione fuori dal nucleo), F C3 reale (`--c3`, solo Gemma).
+- *Stato delle prove:* nel cloud su mini-modelli a pesi casuali (tipo GPT-2 e tipo Gemma-2) la KV cache e il ricalcolo completo danno gli stessi token e la ripresa funziona; poi la prima esecuzione di `05` di Luca sui modelli veri (sotto).
+
+**Esito della prima esecuzione di `05` (Luca, 22/10, item `guillo_01`, scheda da 16 GB) [V]:**
+
+| | gpt2-xl | gemma-2-2b |
+|---|---|---|
+| hook salvati, token del prompt | 338, 103 | 183, 96 |
+| estrazione | 0.67 s, file da 337 MB | 1.32 s, file da 214 MB |
+| cella da 100 righe | 0.62–0.73 s (micro-batch 50) | 1.1 s senza nucleo, **3.8 s con top_p < 1** (prima dell'accelerazione, vedi sotto) |
+| item (150 celle + greedy), 60 item | 1.6 min, **≈ 1.6 h** | 7.8 min, ≈ 7.8 h (prima dell'accelerazione) |
+| picco VRAM | 10.5 GB con micro-batch 50; con 100: 13.8 GB e 10 s (pressione di memoria); con 25: 0.96 s | **17.8 GB con micro-batch 100 su 16 GB**: il driver sposta memoria nella RAM di sistema |
+| KV cache = ricalcolo completo | 8/8 righe, scarto sui logit 1.1e-4 | 8/8, 9.8e-5 |
+| C9 (stessa cella due volte; micro-batch 25/50/100) | 100/100 identiche | 100/100 identiche |
+| C8 (10.000 estrazioni, token più probabili contro il binomiale al 95%) | 62/65 coperti (95%), 0 estrazioni fuori dal nucleo | 31/33 (94%; un falso 0/1 su un token con p = 1, errore del mio controllo di Wilson al bordo, corretto), 0 fuori |
+| C3 reale (SAE sulle attivazioni salvate contro SAE in un forward separato) | – | resid e attn: scarto **0.0**, stesso insieme di feature attive |
+
+Lettura: la macchina funziona sui modelli veri. Limiti: un solo item e una sola cella per C9 (identiche in quella cella, non è una prova generale); la copertura C8 attesa è ≈ 95% per token, 27/30 è compatibile; gpt2-xl ha ≈ 20 GB di attivazioni per 60 item e Gemma ≈ 13 GB (dipende dalla lunghezza del prompt). Il costo di Gemma veniva dall'ordinamento float64 dell'intero vocabolario (256k) per le celle con top_p < 1: ora `transform_logits` ordina solo i 4096 token più probabili (con ricalcolo completo per le righe molto piatte; equivalenza verificata da un test, vedi `deviazioni.md`). **Da rifare:** `05` su Gemma (e un controllo rapido su gpt2-xl) per misurare tempi e VRAM dopo l'accelerazione, con micro-batch 50.
+
 ---
 
 ## 5. Registro delle decisioni
@@ -194,7 +220,13 @@ Cosa **non** si può fare dopo: interventi durante la forward pass (ablation, st
 | D21 | **[v0.2] [D]** Il pilota è dato di *sviluppo*: si possono raffinare i controlli dello strumento, ma ogni modifica si scrive in `deviazioni.md` *prima* di applicarla e il controllo v2 non si tocca più. I dati confermativi (H2–H6) non si sono visti. | Distinguere sviluppo e conferma. |
 | D22 | **[v0.2] [D]** Ogni file scritto sul disco di Luca si verifica per hash (md5 dopo nuovo `stage`), non per dimensione. | Un commit era tornato a 2666 byte; un altro conteneva un YAML errato e io avevo ignorato una differenza di 1 byte. |
 
-*Stato delle decisioni [v0.2]:* D1–D14 approvate da Luca durante la sessione (D14 applicata, mai contestata). **Ancora aperte:** politica L0 dei SAE (da fissare prima dell'analisi H5, non prima dell'estrazione), `max_new_tokens`, D20.
+| D23 | **[v0.3] [D]** `max_new_tokens = 5`. | Confermato da Luca; la soluzione più lunga è di 3 token su gpt2. |
+| D24 | **[v0.3] [D]** Politica L0 dei SAE: principale = canonico (residuo L0 82); robustezza = residuo L0 41 e 176; decisa prima di qualunque dato di H5, applicata offline. | Confermata da Luca il 22/10. |
+| D25 | **[v0.3] [D]** D20 confermata: solo il SAE residuo entra nell'analisi pre-registrata (H5); attn, mlp_out e transcoder esplorativi. | Confermata da Luca il 22/10. |
+| D26 | **[v0.3] [D]** La corsa deve ripartire dall'ultima cosa salvata, non da capo. Realizzata con scritture atomiche, controlli di completezza e blocchi di temperatura (sez. 4.8). | Richiesta di Luca; vedi `deviazioni.md`. |
+| D27 | **[v0.3] [P]** `micro_batch`: gpt2-xl 50 (misurato), Gemma 50 (provvisorio, da rimisurare dopo l'accelerazione del nucleo); **ordine:** `05` su entrambi i modelli → decisione su micro-batch e tempi → `06`. | Evitare di scoprire dopo ore che la VRAM o i tempi non tornano. |
+
+*Stato delle decisioni [v0.2]:* D1–D14 approvate da Luca durante la sessione (D14 applicata, mai contestata). **Ancora aperte [v0.3]:** `micro_batch` definitivo (D27), conferma del flag `verified_by_author`. Chiuse il 22/10: `max_new_tokens` (D23), politica L0 (D24), D20 (D25).
 
 ---
 
@@ -223,12 +255,12 @@ Cosa **non** si può fare dopo: interventi durante la forward pass (ablation, st
 |---|---|---|
 | C1 | **Fatto [V]** | Varianti decise (sez. 1, F4); multi-token: gpt2 `guillo_09`, `guillo_14`; Gemma `guillo_09` |
 | C2 | **Fatto [V]** | Punti di aggancio fissati per il layer 12 (sez. 4.6); altri layer assumono lo stesso schema, **non verificato** |
-| C3 | **Debole** | Il test attuale (SAE in-forward contro SAE sull'attivazione ricaricata in float32) dà differenza 0.0 su tutti e 4 gli SAE: è banale (stesso tensore) e **non** verifica che `hook_mlp_out` sia il tensore dell'addestramento. Da rifare in Fase 4 su un file HDF5 di produzione, con due forward pass distinti |
+| C3 | **Superato [V, v0.3]** (resid, attn) | Stadio 2 (`05 --c3`, Gemma): SAE sulle attivazioni salvate contro SAE in un forward pass separato: scarto 0.0, stesso insieme di feature attive. Non verificati mlp_out e transcoder (esplorativi), né altri layer. Lo stadio 1 (SAE in-forward contro SAE sull'attivazione ricaricata in float32) dà differenza 0.0 su tutti e 4 gli SAE: è banale (stesso tensore) e **non** verifica che `hook_mlp_out` sia il tensore dell'addestramento. Da rifare in Fase 4 su un file HDF5 di produzione, con due forward pass distinti |
 | C4 | **Fatto** | `validate_item` rifiuta item senza 5 indizi o senza `solution` (guardia contro F2/F3); i 30 + 30 item e i 3 demo caricano |
 | C5 | **Fatto [V]** | Controllo automatico il 22/10: nessuna soluzione né indizio dei demo coincide con una soluzione o un indizio dei 60 item. Il flag `verified_by_author` nel JSON l'ho impostato io: Luca ha rivisto i demo (ha cambiato una parola), ma il flag va confermato da lui |
 | C6 | **Fatto** | Sanitize: gpt2-xl 28/30, gemma-2-2b 26/30 (PASS, diagnostico). Strumento (H1a): 16/20 e 20/20 (PASS) |
 | C7 | **Fatto** | Massa spazzatura 0.010 e 0.014; token più probabile spazzatura 0.00 su entrambi |
-| C8, C9 | **Aperti** | Fase 4 |
+| C8, C9 | **Eseguiti sul primo item [V, v0.3]** | C8: copertura 95% (gpt2-xl) e 94% (Gemma), 0 estrazioni fuori dal nucleo. C9: 100/100 righe identiche con micro-batch 25/50/100 e rilanciando la stessa cella, su una cella; da riverificare su più celle e item nella corsa di produzione (il confronto con la corsa vera si farà su H4) |
 | C10 | **Fatto** | 4 test verdi (a Luca e nel cloud) |
 | C11 | **Aperto** | fp16 contro fp32: Fase 4 (le corse sono tutte float32; il controllo documenta solo la differenza) |
 | C12, C13 | **Aperti** | Dopo le corse di produzione |
@@ -299,7 +331,7 @@ Dettagli, rischi e scelte per la Fase 4: `docs/PILOTA_risultati_e_scelte_fase4.m
 | 6 | Analisi H2–H6, figure, tabelle | Claude + Luca | Notebook di analisi (poche ipotesi, nessuna "tabella da 13 feature") |
 | 7 | Articolo 2 | Luca + Claude | Bozza (sez. 14) |
 
-**Stato [v0.2]:** Fasi 0–3 completate il 22/10/2026 (codice del pilota e controlli: `guillomi/items.py`, `prompts.py`, `scoring.py`, `solution_variants.py`; `scripts/00`–`04`; `pytest` tutto verde secondo Luca: 14 test all'ultimo conteggio incollato, poi aggiunti il test one-shot e quello sulle varianti). **Prossima: Fase 4.** Da decidere all'inizio della Fase 4: `max_new_tokens` (serve al campionatore) e il test C3 reale. **La politica L0 non blocca l'estrazione** (i SAE si applicano offline), ma va fissata e scritta qui *prima* di guardare i dati di H5.
+**Stato [v0.3]:** codice della Fase 4 scritto, provato sui modelli veri con `05` (sez. 4.8); resta da rimisurare Gemma dopo l'accelerazione del nucleo. Poi la Fase 5 (`06`). **Stato [v0.2]:** Fasi 0–3 completate il 22/10/2026 (codice del pilota e controlli: `guillomi/items.py`, `prompts.py`, `scoring.py`, `solution_variants.py`; `scripts/00`–`04`; `pytest` tutto verde secondo Luca: 14 test all'ultimo conteggio incollato, poi aggiunti il test one-shot e quello sulle varianti). **Prossima: Fase 4.** [v0.3] `max_new_tokens` e politica L0 sono ora confermati (D23, D24). Da fare: `05` su entrambi i modelli (tempi, VRAM, C3 reale, C8, C9, KV cache) e scelta del `micro_batch`.
 
 Stima dei tempi: **non la fisso ora**; la fornisce il pilota. [v0.2] Il pilota misura solo il forward singolo (≈ 55 ms gpt2-xl, ≈ 100 ms Gemma per prompt, valori stampati dal pilota): il tempo del campionatore batchato **non è stato misurato** e non si stima da questo numero. Nota: la regola dello Studio 1 "ognuno gira la notte" resta valida; il vincolo non è il disco ma il tempo di generazione e la VRAM nei modelli ≥ 6.9B.
 
@@ -380,7 +412,7 @@ Note:
 
 ## 12. Starter pack: file pronti da copiare
 
-**[v0.2] Nota:** questa sezione è la fotografia di partenza (v0.1). I file vivi sono nel repo e sono divergenti in modo documentato (`config/study2.yaml` molto più ricco, `prompt_variants.yaml` con C1, `01_token_check.py` con la variante come scritta, ecc.); **in caso di dubbio vale il repo**. File aggiunti dopo lo starter pack: `data/demo_items.json`, `data/instrument_control.json` (v1), `data/instrument_control_qa.json` (v2), `data/generic_text_check.txt`, `guillomi/{items,prompts,scoring,solution_variants}.py`, `scripts/02_sae_check.py`, `scripts/03_pilot.py`, `scripts/04_instrument_check.py`, `tests/test_{scoring,prompts_items,solution_variants}.py`, `docs/PILOTA_risultati_e_scelte_fase4.md`.
+**[v0.2] Nota:** questa sezione è la fotografia di partenza (v0.1). I file vivi sono nel repo e sono divergenti in modo documentato (`config/study2.yaml` molto più ricco, `prompt_variants.yaml` con C1, `01_token_check.py` con la variante come scritta, ecc.); **in caso di dubbio vale il repo**. File aggiunti dopo lo starter pack: `data/demo_items.json`, `data/instrument_control.json` (v1), `data/instrument_control_qa.json` (v2), `data/generic_text_check.txt`, `guillomi/{items,prompts,scoring,solution_variants}.py`, `scripts/02_sae_check.py`, `scripts/03_pilot.py`, `scripts/04_instrument_check.py`, `tests/test_{scoring,prompts_items,solution_variants}.py`, `docs/PILOTA_risultati_e_scelte_fase4.md`. **[v0.3]** Fase 4: `guillomi/{sampling,generation,extraction,storage,pipeline}.py`, `scripts/05_phase4_one_item.py`, `scripts/06_run_production.py`, `tests/test_{sampling,storage,pipeline_resume}.py`.
 
 Tutti i file sono anche nello zip `GuillotineMI_starter.zip` allegato alla chat. Qui sotto il contenuto, perché questo documento resta la fonte unica. I file `requirements-lock.txt`, `config/models.yaml`, `data/guillotine.json` e `data/guillotine_sanitize.json` sono **copie dal vecchio progetto** (vedi sez. 13) e non si ripetono qui.
 
@@ -1028,6 +1060,7 @@ Struttura (stesso stile dell'articolo 1: RQ numerate, risultati e commenti insie
 - Compatibilità di TransformerLens con Gemma 3 e con Pythia 6.9B in 16 GB.
 - Contesto di Gemma 3 (ricordo 32k per i piccoli, 128k per i grandi): non controllato.
 - ~~Soglia H1~~ **[v0.2] confermata da Luca** (80%, top-5) prima del pilota.
+- **[v0.3]** ~~KV cache sui modelli reali~~ verificata (8/8 righe identiche) su un item. Non verificati: tempi di Gemma dopo l'accelerazione del nucleo; `micro_batch` di Gemma; comportamento su tutti i 60 item (prompt più lunghi, soluzioni multi-token).
 - **[v0.2]** Sensibilità all'ordine dei demo; tempo del campionatore batchato; `max_new_tokens`; logit di Gemma con softcap (si salvano come emessi); ipotesi "anti-copia" (è un'ipotesi, non un fatto).
 - Tabella dell'accuratezza per item dell'articolo 1: **non è nel Project**; la deve fornire Luca (ancora mancante al 22/10 sera).
 
@@ -1049,7 +1082,8 @@ Struttura (stesso stile dell'articolo 1: RQ numerate, risultati e commenti insie
 - **[v0.2]** Non affermare che una continuazione è "certa" senza averla misurata (controllo strumento v1).
 - **[v0.2]** Cercare il token come scritto nel dataset (`PC`), non normalizzare in minuscolo.
 - **[v0.2]** Gli script che scrivono CSV con lo stesso nome sovrascrivono i run precedenti (successo con il pilota C interno): usare nomi con timestamp o annotare.
-- **[v0.2]** Il cloud non ha torch né accesso a HF: gli script con modelli sono solo `py_compile` + mock; il comportamento reale lo vede Luca.
+- **[v0.3]** Il cloud ORA ha torch e transformer-lens 3.5.1 (pip da PyPI funziona, `download.pytorch.org` no): si possono provare campionatore, KV cache e ripresa su mini-modelli a pesi casuali (`HookedTransformerConfig` senza tokenizer, `attention_mask` esplicita). Pesi e tokenizer veri restano non raggiungibili. Anche il `device_commit_files` può lasciare sul disco una versione precedente del file: confrontare sempre l'md5 dopo un nuovo `stage`.
+- **[v0.2]** (superata dalla riga precedente per torch) Il cloud non ha torch né accesso a HF: gli script con modelli sono solo `py_compile` + mock; il comportamento reale lo vede Luca.
 
 ### 15.7 Memoria utente e Project
 La cartella nuova può essere in una conversazione senza il Project "MechInt" collegato: in quel caso il file `docs/STUDIO2_disegno_decisioni_promemoria.md` nella cartella è la fonte. Copia canonica nel Project: `claude/studio2_disegno_decisioni_promemoria.md` (aggiornata a fine sessione).
@@ -1068,10 +1102,13 @@ La cartella nuova può essere in una conversazione senza il Project "MechInt" co
 - [x] Fase 2: loader, punteggio, `03_pilot.py`, `04_instrument_check.py`, test (`pytest` verde)
 - [x] Fase 3: pilota chiuso — prompt C con demo esterni; gate sanitize 28/30 e 26/30; strumento 16/20 e 20/20
 - [ ] Luca: `item_accuracy_article1.csv` (blocca solo H2–H3)
-- [ ] Luca: conferma politica L0 dei SAE, D20, flag `verified_by_author`
-- [ ] **Fase 4:** estrazione completa (HDF5 per modello × variante × item, `complete` scritto per ultimo) + campionatore batchato (`torch.Generator` per riga, seed da `SeedManager`) + C3 reale, C8, C9, C11 + misura dei tempi + decisione `max_new_tokens`
+- [ ] Luca: conferma del flag `verified_by_author`
+- [x] Conferme di Luca (22/10): `max_new_tokens = 5`, politica L0, D20; prova su un item per i tempi
+- [x] **Fase 4, codice:** estrazione HDF5 con `complete` per ultimo, campionatore batchato con KV cache e generatore per riga, ripresa a blocchi, `05` e `06`; test verdi nel cloud
+- [x] **Fase 4, prima esecuzione di `05`** su gpt2-xl e Gemma-2-2b: KV cache = ricalcolo, C3 reale, C8, C9 superati; gpt2-xl ≈ 1.6 h; Gemma ≈ 7.8 h prima dell'accelerazione del nucleo
+- [ ] **Fase 4, da rifare:** `05` su Gemma (e gpt2-xl) dopo l'accelerazione, micro-batch 50; C11 (fp16/fp32) non fatto
 - [ ] Fase 5: corse di produzione gpt2-xl e Gemma-2-2b (C12–C13)
 - [ ] Fase 6: analisi H2–H6
 - [ ] Fase 7: articolo 2
 
-*Ultimo aggiornamento: 22/10/2026, sera — pilota chiuso, documenti allineati, prima della Fase 4.*
+*Ultimo aggiornamento: 22/10/2026 — Fase 4: `05` eseguito su entrambi i modelli; accelerazione del nucleo applicata; prossima azione di Luca: rilanciare `python scripts/05_phase4_one_item.py --model gemma-2-2b`.*

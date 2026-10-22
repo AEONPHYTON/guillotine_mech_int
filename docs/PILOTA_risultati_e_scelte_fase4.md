@@ -124,7 +124,9 @@ La sanitize chiede di ripetere un indizio; i demo insegnano che la risposta non 
 | Pilota | dato di sviluppo; il controllo v2 non si modifica più |
 | Verifica file | md5 dopo ogni scrittura sul disco di Luca |
 
-### 3.2 Proposte da confermare [P]
+**Aggiornamento (22/10, 15:26):** Luca ha confermato i punti 1–3 (`max_new_tokens = 5`, politica L0, D20) e la prova su un item per i tempi. Il codice è descritto nella sez. 4.8 del disegno. I punti 4–5 sono realizzati: funzione T/top_p unica con test; `mlp.hook_post` salvato.
+
+### 3.2 Proposte (1–3 confermate)
 
 1. **`max_new_tokens = 5`** (già in config come PENDING). La soluzione più lunga (`petrichor`) fa 3 token su gpt2; 5 lascia due token di margine per vedere se il modello continua. Alternativa: 4. Non cambia l'analisi analitica (M3), solo il costo e le colonne testuali.
 2. **Politica L0 dei SAE.** Principale: SAE canonico (residuo L0 82). Robustezza: residuo L0 41 e 176. Non blocca l'estrazione (i SAE sono offline), ma va scritta nel disegno **prima** di guardare i dati di H5. Solo il residuo entra nella pre-registrazione (D20, [P]); attn, mlp_out e transcoder esplorativi.
