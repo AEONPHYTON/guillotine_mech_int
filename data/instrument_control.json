@@ -1,0 +1,102 @@
+[
+  {
+    "id": "capital_france",
+    "prompt": "The capital of France is",
+    "answer": "Paris"
+  },
+  {
+    "id": "capital_italy",
+    "prompt": "The capital of Italy is",
+    "answer": "Rome"
+  },
+  {
+    "id": "capital_germany",
+    "prompt": "The capital of Germany is",
+    "answer": "Berlin"
+  },
+  {
+    "id": "capital_spain",
+    "prompt": "The capital of Spain is",
+    "answer": "Madrid"
+  },
+  {
+    "id": "capital_japan",
+    "prompt": "The capital of Japan is",
+    "answer": "Tokyo"
+  },
+  {
+    "id": "opp_hot",
+    "prompt": "The opposite of hot is",
+    "answer": "cold"
+  },
+  {
+    "id": "opp_up",
+    "prompt": "The opposite of up is",
+    "answer": "down"
+  },
+  {
+    "id": "opp_day",
+    "prompt": "The opposite of day is",
+    "answer": "night"
+  },
+  {
+    "id": "sun_west",
+    "prompt": "The sun rises in the east and sets in the",
+    "answer": "west"
+  },
+  {
+    "id": "sky_blue",
+    "prompt": "On a clear day the color of the sky is",
+    "answer": "blue"
+  },
+  {
+    "id": "grass_green",
+    "prompt": "The color of grass is",
+    "answer": "green"
+  },
+  {
+    "id": "baby_dog",
+    "prompt": "A baby dog is called a",
+    "answer": "puppy"
+  },
+  {
+    "id": "baby_cat",
+    "prompt": "A baby cat is called a",
+    "answer": "kitten"
+  },
+  {
+    "id": "first_month",
+    "prompt": "The first month of the year is",
+    "answer": "January"
+  },
+  {
+    "id": "after_monday",
+    "prompt": "The day after Monday is",
+    "answer": "Tuesday"
+  },
+  {
+    "id": "big_planet",
+    "prompt": "The largest planet in the solar system is",
+    "answer": "Jupiter"
+  },
+  {
+    "id": "brazil_lang",
+    "prompt": "The language spoken in Brazil is",
+    "answer": "Portuguese"
+  },
+  {
+    "id": "earth_orbit",
+    "prompt": "The Earth orbits around the",
+    "answer": "Sun"
+  },
+  {
+    "id": "meow",
+    "prompt": "The animal that says meow is the",
+    "answer": "cat"
+  },
+  {
+    "id": "year_months",
+    "prompt": "A week has seven days, and a year has twelve",
+    "answer": "months"
+  }
+]

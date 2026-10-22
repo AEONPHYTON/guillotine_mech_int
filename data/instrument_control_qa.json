@@ -1,0 +1,102 @@
+[
+  {
+    "id": "capital_france_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What is the capital of France?\nA:",
+    "answer": "Paris"
+  },
+  {
+    "id": "capital_italy_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What is the capital of Italy?\nA:",
+    "answer": "Rome"
+  },
+  {
+    "id": "capital_germany_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What is the capital of Germany?\nA:",
+    "answer": "Berlin"
+  },
+  {
+    "id": "capital_spain_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What is the capital of Spain?\nA:",
+    "answer": "Madrid"
+  },
+  {
+    "id": "capital_japan_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What is the capital of Japan?\nA:",
+    "answer": "Tokyo"
+  },
+  {
+    "id": "opp_hot_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What is the opposite of hot?\nA:",
+    "answer": "cold"
+  },
+  {
+    "id": "opp_up_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What is the opposite of up?\nA:",
+    "answer": "down"
+  },
+  {
+    "id": "opp_day_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What is the opposite of day?\nA:",
+    "answer": "night"
+  },
+  {
+    "id": "sun_west_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: In which direction does the sun set?\nA:",
+    "answer": "west"
+  },
+  {
+    "id": "sky_blue_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What color is the sky on a clear day?\nA:",
+    "answer": "blue"
+  },
+  {
+    "id": "grass_green_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What color is grass?\nA:",
+    "answer": "green"
+  },
+  {
+    "id": "baby_dog_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What is a baby dog called?\nA:",
+    "answer": "puppy"
+  },
+  {
+    "id": "baby_cat_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What is a baby cat called?\nA:",
+    "answer": "kitten"
+  },
+  {
+    "id": "first_month_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What is the first month of the year?\nA:",
+    "answer": "January"
+  },
+  {
+    "id": "after_monday_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What day comes after Monday?\nA:",
+    "answer": "Tuesday"
+  },
+  {
+    "id": "big_planet_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What is the largest planet in the solar system?\nA:",
+    "answer": "Jupiter"
+  },
+  {
+    "id": "brazil_lang_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What language is spoken in Brazil?\nA:",
+    "answer": "Portuguese"
+  },
+  {
+    "id": "earth_orbit_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: Which star does the Earth orbit?\nA:",
+    "answer": "Sun"
+  },
+  {
+    "id": "meow_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: What animal says meow?\nA:",
+    "answer": "cat"
+  },
+  {
+    "id": "year_months_qa",
+    "prompt": "Q: What do bees make?\nA: honey\n\nQ: What is frozen water called?\nA: ice\n\nQ: How many months are in a year?\nA:",
+    "answer": "twelve"
+  }
+]

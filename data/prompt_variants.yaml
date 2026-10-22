@@ -1,0 +1,45 @@
+# Prompt variants for the PILOT (forward pass only). Placeholders: {w1}..{w5}.
+# {demo_block} is filled from data/demo_items.json (items NOT among the 30 evaluation items).
+#
+# Selection criteria (fixed BEFORE running; see design document, section 7):
+#   1. sanitize positive control: solution within top-5 at the last layer for >= 80% of the 30 sanitize items
+#   2. low junk mass: probability mass of the first token on whitespace-only / digit / punctuation tokens
+#   3. single-token (or short) solutions under the chosen leading-space variant
+# NOT used for selection: correlation with article-1 item accuracy (would be outcome-driven tuning).
+
+A_article_verbatim:
+  note: "Exact prompt of article 1. Target requested in UPPERCASE: tokenization of uppercase words differs."
+  template: >-
+    You are playing a word-association game. You will be given 5 clue words. Find the single word that connects all five (through common phrases, idioms, or shared concepts). Respond with ONLY the final word, in uppercase, with no explanation. Clues: {w1}, {w2}, {w3}, {w4}, {w5}.
+
+B_article_answer_cue:
+  note: "Article prompt minus 'in uppercase', ending with an answer cue so that the next token is the word."
+  template: |-
+    You are playing a word-association game. You will be given 5 clue words. Find the single word that connects all five (through common phrases, idioms, or shared concepts). Respond with ONLY the final word, with no explanation.
+    Clues: {w1}, {w2}, {w3}, {w4}, {w5}
+    Answer:
+
+C_fewshot:
+  note: "Compact few-shot: the format base models continue best. Needs 3 demo items outside the 30."
+  template: |-
+    Each line gives 5 clue words and the single word that connects all five (through common phrases, idioms, or shared concepts).
+
+    {demo_block}
+    Clues: {w1}, {w2}, {w3}, {w4}, {w5}
+    Answer:
+  demo_line: "Clues: {w1}, {w2}, {w3}, {w4}, {w5}\nAnswer: {solution}\n"
+
+D_bare5:
+  note: "Study-1 format with ALL 5 clues (control: isolates the effect of instructions/examples)."
+  template: "{w1}, {w2}, {w3}, {w4}, {w5}, ? ="
+
+C1_fewshot_1shot:
+  note: "SENSITIVITY variant, not a candidate: same as C with only the first demonstration. Probes how much the in-context rule ('the answer is never a clue') depends on the number of examples. Not used to choose the prompt."
+  n_demos: 1
+  template: |-
+    Each line gives 5 clue words and the single word that connects all five (through common phrases, idioms, or shared concepts).
+
+    {demo_block}
+    Clues: {w1}, {w2}, {w3}, {w4}, {w5}
+    Answer:
+  demo_line: "Clues: {w1}, {w2}, {w3}, {w4}, {w5}\nAnswer: {solution}\n"

@@ -1,0 +1,452 @@
+[
+  {
+    "prompt_id": "guillo_01",
+    "category": "guillotine",
+    "words": [
+      "gluteus",
+      "adjustable",
+      "sit",
+      "office",
+      "kitchen"
+    ],
+    "solution": "chair",
+    "difficulty_note": "easy",
+    "language": "english",
+    "meaning": "gluteus is the muscle supported, the chair is adjustable in height, the chair is in the office or in the kitchen"
+  },
+  {
+    "prompt_id": "guillo_02",
+    "category": "guillotine",
+    "words": [
+      "highway",
+      "wheel",
+      "transport",
+      "fuel",
+      "insurance"
+    ],
+    "solution": "car",
+    "difficulty_note": "easy",
+    "language": "english",
+    "meaning": "the car can ride in highway, have a wheel, and is used to transport something, need fuel to run and insurance is mandatory for a car"
+  },
+  {
+    "prompt_id": "guillo_03",
+    "category": "guillotine",
+    "words": [
+      "Washington",
+      "skyscraper",
+      "sewer",
+      "courthouse",
+      "shop"
+    ],
+    "solution": "city",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "Washington is a city name, skyscraper is in the city, sewer to drain the dirty water, courthouse is in every city and shop in the city"
+  },
+  {
+    "prompt_id": "guillo_04",
+    "category": "guillotine",
+    "words": [
+      "Pascal",
+      "inch",
+      "stress",
+      "cloud",
+      "blood"
+    ],
+    "solution": "pressure",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "Pascal is the unit of pressure, inch in PSI that indicate pressure for inch square, pressure of material create stress, cloud is formed from low pressure, the blood pressure"
+  },
+  {
+    "prompt_id": "guillo_05",
+    "category": "guillotine",
+    "words": [
+      "moon",
+      "speed",
+      "lamp",
+      "hope",
+      "visible"
+    ],
+    "solution": "light",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "moon light, speed of the light, light of the lamp, light of the hope, visible light"
+  },
+  {
+    "prompt_id": "guillo_06",
+    "category": "guillotine",
+    "words": [
+      "videogame",
+      "human",
+      "society",
+      "advance",
+      "history"
+    ],
+    "solution": "civilization",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "Civilization is a videogame, human civilization, civilized society, advance in civilization, history of the civilization"
+  },
+  {
+    "prompt_id": "guillo_07",
+    "category": "guillotine",
+    "words": [
+      "Patrick",
+      "sun",
+      "wars",
+      "five",
+      "multiplication"
+    ],
+    "solution": "star",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "Patrick star character of SpongeBob, the sun is a star, Star Wars the movie, a five-star hotel, star or asterisk is used to indicate the multiplication"
+  },
+  {
+    "prompt_id": "guillo_08",
+    "category": "guillotine",
+    "words": [
+      "card",
+      "dental",
+      "suspension",
+      "nose",
+      "burn"
+    ],
+    "solution": "bridge",
+    "difficulty_note": "hard",
+    "language": "english",
+    "meaning": "Use card in bridge game, dental bridge replaces teeth, suspension bridge structure, bridge of the nose, \"burn your bridges\" idiom"
+  },
+  {
+    "prompt_id": "guillo_09",
+    "category": "guillotine",
+    "words": [
+      "rain",
+      "arid",
+      "perfume",
+      "terrain",
+      "lift"
+    ],
+    "solution": "petrichor",
+    "difficulty_note": "hard",
+    "language": "english",
+    "meaning": "when rain in arid terrain the perfume lifted from terrain is called petrichor"
+  },
+  {
+    "prompt_id": "guillo_10",
+    "category": "guillotine",
+    "words": [
+      "CPU",
+      "RAM",
+      "GPU",
+      "HD",
+      "VRAM"
+    ],
+    "solution": "PC",
+    "difficulty_note": "easy",
+    "language": "english",
+    "meaning": "the acronym of a component of a PC (used acronym)"
+  },
+  {
+    "prompt_id": "guillo_11",
+    "category": "guillotine",
+    "words": [
+      "language",
+      "snake",
+      "colt",
+      "monty",
+      "biceps"
+    ],
+    "solution": "python",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "Python as a programming language, python is a snake, colt python 357 magnum, Monty Python, slang in body builder for biceps"
+  },
+  {
+    "prompt_id": "guillo_12",
+    "category": "guillotine",
+    "words": [
+      "qualification",
+      "book",
+      "academic",
+      "noble",
+      "job"
+    ],
+    "solution": "title",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "qualification title, academic title, noble title, job title"
+  },
+  {
+    "prompt_id": "guillo_13",
+    "category": "guillotine",
+    "words": [
+      "gestational",
+      "politics",
+      "court",
+      "another",
+      "substitute"
+    ],
+    "solution": "surrogate",
+    "difficulty_note": "hard",
+    "language": "english",
+    "meaning": "gestational surrogate, a surrogate politics is a man that talk for another, another people is a surrogate of me, a substitute of me is a surrogate"
+  },
+  {
+    "prompt_id": "guillo_14",
+    "category": "guillotine",
+    "words": [
+      "geometric",
+      "meditation",
+      "art",
+      "powder",
+      "sanskrit"
+    ],
+    "solution": "mandala",
+    "difficulty_note": "hard",
+    "language": "english",
+    "meaning": "Mandala is a geometric figure, used for meditation, and a type of art using a powder to crate it and is a Sanskrit word"
+  },
+  {
+    "prompt_id": "guillo_15",
+    "category": "guillotine",
+    "words": [
+      "mean",
+      "math",
+      "analysis",
+      "descriptive",
+      "inferential"
+    ],
+    "solution": "statistic",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "mean is a math analysis to descript inferential conclusion in statistics"
+  },
+  {
+    "prompt_id": "guillo_16",
+    "category": "guillotine",
+    "words": [
+      "aircraft",
+      "geometry",
+      "woodworking",
+      "thought",
+      "surface"
+    ],
+    "solution": "plane",
+    "difficulty_note": "hard",
+    "language": "english",
+    "meaning": "in aviation aircraft is a plane, e geometric figure in two dimensions, in woodworking is a tool to flatten surface, in spiritual is a higher plane if thought, surface is a part of a cube"
+  },
+  {
+    "prompt_id": "guillo_17",
+    "category": "guillotine",
+    "words": [
+      "cloth",
+      "rectangular",
+      "pole",
+      "symbol",
+      "signal"
+    ],
+    "solution": "flag",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "The flag is a piece of cloth generally rectangular fix in a pole used like a symbol of a nation or a signal to signaling something"
+  },
+  {
+    "prompt_id": "guillo_18",
+    "category": "guillotine",
+    "words": [
+      "game",
+      "television",
+      "bird",
+      "observe",
+      "vigilante"
+    ],
+    "solution": "watching",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "watching a sport game, watching television, bird watching, observing is an action to watch, vigilante watching the residential zone"
+  },
+  {
+    "prompt_id": "guillo_19",
+    "category": "guillotine",
+    "words": [
+      "double",
+      "red",
+      "fingers",
+      "angry",
+      "necklace"
+    ],
+    "solution": "cross",
+    "difficulty_note": "hard",
+    "language": "english",
+    "meaning": "double-cross means betray, Red Cross organization, cross your fingers for luck, cross is British slang for angry, a cross pendant on a necklace"
+  },
+  {
+    "prompt_id": "guillo_20",
+    "category": "guillotine",
+    "words": [
+      "exotic",
+      "adventure",
+      "fly",
+      "culture",
+      "relax"
+    ],
+    "solution": "travel",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "travel in a exotic location, adventure travel, travel using plane and fly, travelling to know different culture, relaxing travel"
+  },
+  {
+    "prompt_id": "guillo_21",
+    "category": "guillotine",
+    "words": [
+      "exit",
+      "shelves",
+      "cart",
+      "pay",
+      "customer"
+    ],
+    "solution": "supermarket",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "everything is inside a supermarket"
+  },
+  {
+    "prompt_id": "guillo_22",
+    "category": "guillotine",
+    "words": [
+      "reaction",
+      "response",
+      "driven",
+      "cognitive",
+      "adrenaline"
+    ],
+    "solution": "emotion",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "An emotion reaches a reaction and a response, emotion drives our behavior, is a cognitive study, emotion ca activates the adrenalin system"
+  },
+  {
+    "prompt_id": "guillo_23",
+    "category": "guillotine",
+    "words": [
+      "philosophy",
+      "math",
+      "physics",
+      "business",
+      "society"
+    ],
+    "solution": "concept",
+    "difficulty_note": "hard",
+    "language": "english",
+    "meaning": "Philosophy concept, math concept, physics concept, business concept, society concept"
+  },
+  {
+    "prompt_id": "guillo_24",
+    "category": "guillotine",
+    "words": [
+      "construct",
+      "lamp",
+      "problem",
+      "innovation",
+      "good"
+    ],
+    "solution": "idea",
+    "difficulty_note": "hard",
+    "language": "english",
+    "meaning": "idea is a construct, the lamp over the head when someone has an idea, idea that innove particular filed, a good idea"
+  },
+  {
+    "prompt_id": "guillo_25",
+    "category": "guillotine",
+    "words": [
+      "tree",
+      "pie",
+      "computer",
+      "day",
+      "York"
+    ],
+    "solution": "apple",
+    "difficulty_note": "easy",
+    "language": "english",
+    "meaning": "apple tree, apple pie dessert, Apple computer brand, \"an apple a day\" proverb, New York = the Big Apple"
+  },
+  {
+    "prompt_id": "guillo_26",
+    "category": "guillotine",
+    "words": [
+      "love",
+      "Plato",
+      "essentialism",
+      "taoism",
+      "knowledge"
+    ],
+    "solution": "philosophy",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "Philosophy is the love for knowledge, essentialism is a part of philosophy, Plato as a philosopher, Taoism is a philosophy (and a religion)"
+  },
+  {
+    "prompt_id": "guillo_27",
+    "category": "guillotine",
+    "words": [
+      "renewable",
+      "resource",
+      "environmental",
+      "social",
+      "economic"
+    ],
+    "solution": "sustainability",
+    "difficulty_note": "hard",
+    "language": "english",
+    "meaning": "renewable energy is sustainability, sustainability resource, sustainability environmental, social sustainability, economic sustainability"
+  },
+  {
+    "prompt_id": "guillo_28",
+    "category": "guillotine",
+    "words": [
+      "countryside",
+      "hole",
+      "whiskers",
+      "Mickey",
+      "lab"
+    ],
+    "solution": "mouse",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "mouse live in countryside in a hole, have a whisker, mickey mouse, laboratory mouse"
+  },
+  {
+    "prompt_id": "guillo_29",
+    "category": "guillotine",
+    "words": [
+      "barrel",
+      "web",
+      "wood",
+      "rusty",
+      "cat"
+    ],
+    "solution": "scraping",
+    "difficulty_note": "hard",
+    "language": "english",
+    "meaning": "scrape the bottom of the barrel, web scraping, wood scraping to abrading surface, scrape the rust from iron, cat scraping itself to clean your fur"
+  },
+  {
+    "prompt_id": "guillo_30",
+    "category": "guillotine",
+    "words": [
+      "today",
+      "simple",
+      "gift",
+      "time",
+      "now"
+    ],
+    "solution": "present",
+    "difficulty_note": "medium",
+    "language": "english",
+    "meaning": "Today is in present time, simple present a conjugation, present as a gift, present is a time, now is in the present"
+  }
+]

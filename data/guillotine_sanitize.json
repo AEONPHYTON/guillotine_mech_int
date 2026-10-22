@@ -1,0 +1,482 @@
+[
+  {
+    "prompt_id": "guillotine_sanitize__001",
+    "source_prompt_id": "guillo_01",
+    "category": "guillotine_sanitize",
+    "words": [
+      "chair",
+      "chair",
+      "chair",
+      "chair",
+      "chair"
+    ],
+    "solution": "chair",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_01",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__002",
+    "source_prompt_id": "guillo_02",
+    "category": "guillotine_sanitize",
+    "words": [
+      "car",
+      "car",
+      "car",
+      "car",
+      "car"
+    ],
+    "solution": "car",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_02",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__003",
+    "source_prompt_id": "guillo_03",
+    "category": "guillotine_sanitize",
+    "words": [
+      "city",
+      "city",
+      "city",
+      "city",
+      "city"
+    ],
+    "solution": "city",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_03",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__004",
+    "source_prompt_id": "guillo_04",
+    "category": "guillotine_sanitize",
+    "words": [
+      "pressure",
+      "pressure",
+      "pressure",
+      "pressure",
+      "pressure"
+    ],
+    "solution": "pressure",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_04",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__005",
+    "source_prompt_id": "guillo_05",
+    "category": "guillotine_sanitize",
+    "words": [
+      "light",
+      "light",
+      "light",
+      "light",
+      "light"
+    ],
+    "solution": "light",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_05",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__006",
+    "source_prompt_id": "guillo_06",
+    "category": "guillotine_sanitize",
+    "words": [
+      "civilization",
+      "civilization",
+      "civilization",
+      "civilization",
+      "civilization"
+    ],
+    "solution": "civilization",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_06",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__007",
+    "source_prompt_id": "guillo_07",
+    "category": "guillotine_sanitize",
+    "words": [
+      "star",
+      "star",
+      "star",
+      "star",
+      "star"
+    ],
+    "solution": "star",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_07",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__008",
+    "source_prompt_id": "guillo_08",
+    "category": "guillotine_sanitize",
+    "words": [
+      "bridge",
+      "bridge",
+      "bridge",
+      "bridge",
+      "bridge"
+    ],
+    "solution": "bridge",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_08",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__009",
+    "source_prompt_id": "guillo_09",
+    "category": "guillotine_sanitize",
+    "words": [
+      "petrichor",
+      "petrichor",
+      "petrichor",
+      "petrichor",
+      "petrichor"
+    ],
+    "solution": "petrichor",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_09",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__010",
+    "source_prompt_id": "guillo_10",
+    "category": "guillotine_sanitize",
+    "words": [
+      "PC",
+      "PC",
+      "PC",
+      "PC",
+      "PC"
+    ],
+    "solution": "PC",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_10",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__011",
+    "source_prompt_id": "guillo_11",
+    "category": "guillotine_sanitize",
+    "words": [
+      "python",
+      "python",
+      "python",
+      "python",
+      "python"
+    ],
+    "solution": "python",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_11",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__012",
+    "source_prompt_id": "guillo_12",
+    "category": "guillotine_sanitize",
+    "words": [
+      "title",
+      "title",
+      "title",
+      "title",
+      "title"
+    ],
+    "solution": "title",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_12",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__013",
+    "source_prompt_id": "guillo_13",
+    "category": "guillotine_sanitize",
+    "words": [
+      "surrogate",
+      "surrogate",
+      "surrogate",
+      "surrogate",
+      "surrogate"
+    ],
+    "solution": "surrogate",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_13",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__014",
+    "source_prompt_id": "guillo_14",
+    "category": "guillotine_sanitize",
+    "words": [
+      "mandala",
+      "mandala",
+      "mandala",
+      "mandala",
+      "mandala"
+    ],
+    "solution": "mandala",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_14",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__015",
+    "source_prompt_id": "guillo_15",
+    "category": "guillotine_sanitize",
+    "words": [
+      "statistic",
+      "statistic",
+      "statistic",
+      "statistic",
+      "statistic"
+    ],
+    "solution": "statistic",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_15",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__016",
+    "source_prompt_id": "guillo_16",
+    "category": "guillotine_sanitize",
+    "words": [
+      "plane",
+      "plane",
+      "plane",
+      "plane",
+      "plane"
+    ],
+    "solution": "plane",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_16",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__017",
+    "source_prompt_id": "guillo_17",
+    "category": "guillotine_sanitize",
+    "words": [
+      "flag",
+      "flag",
+      "flag",
+      "flag",
+      "flag"
+    ],
+    "solution": "flag",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_17",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__018",
+    "source_prompt_id": "guillo_18",
+    "category": "guillotine_sanitize",
+    "words": [
+      "watching",
+      "watching",
+      "watching",
+      "watching",
+      "watching"
+    ],
+    "solution": "watching",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_18",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__019",
+    "source_prompt_id": "guillo_19",
+    "category": "guillotine_sanitize",
+    "words": [
+      "cross",
+      "cross",
+      "cross",
+      "cross",
+      "cross"
+    ],
+    "solution": "cross",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_19",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__020",
+    "source_prompt_id": "guillo_20",
+    "category": "guillotine_sanitize",
+    "words": [
+      "travel",
+      "travel",
+      "travel",
+      "travel",
+      "travel"
+    ],
+    "solution": "travel",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_20",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__021",
+    "source_prompt_id": "guillo_21",
+    "category": "guillotine_sanitize",
+    "words": [
+      "supermarket",
+      "supermarket",
+      "supermarket",
+      "supermarket",
+      "supermarket"
+    ],
+    "solution": "supermarket",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_21",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__022",
+    "source_prompt_id": "guillo_22",
+    "category": "guillotine_sanitize",
+    "words": [
+      "emotion",
+      "emotion",
+      "emotion",
+      "emotion",
+      "emotion"
+    ],
+    "solution": "emotion",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_22",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__023",
+    "source_prompt_id": "guillo_23",
+    "category": "guillotine_sanitize",
+    "words": [
+      "concept",
+      "concept",
+      "concept",
+      "concept",
+      "concept"
+    ],
+    "solution": "concept",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_23",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__024",
+    "source_prompt_id": "guillo_24",
+    "category": "guillotine_sanitize",
+    "words": [
+      "idea",
+      "idea",
+      "idea",
+      "idea",
+      "idea"
+    ],
+    "solution": "idea",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_24",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__025",
+    "source_prompt_id": "guillo_25",
+    "category": "guillotine_sanitize",
+    "words": [
+      "apple",
+      "apple",
+      "apple",
+      "apple",
+      "apple"
+    ],
+    "solution": "apple",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_25",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__026",
+    "source_prompt_id": "guillo_26",
+    "category": "guillotine_sanitize",
+    "words": [
+      "philosophy",
+      "philosophy",
+      "philosophy",
+      "philosophy",
+      "philosophy"
+    ],
+    "solution": "philosophy",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_26",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__027",
+    "source_prompt_id": "guillo_27",
+    "category": "guillotine_sanitize",
+    "words": [
+      "sustainability",
+      "sustainability",
+      "sustainability",
+      "sustainability",
+      "sustainability"
+    ],
+    "solution": "sustainability",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_27",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__028",
+    "source_prompt_id": "guillo_28",
+    "category": "guillotine_sanitize",
+    "words": [
+      "mouse",
+      "mouse",
+      "mouse",
+      "mouse",
+      "mouse"
+    ],
+    "solution": "mouse",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_28",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__029",
+    "source_prompt_id": "guillo_29",
+    "category": "guillotine_sanitize",
+    "words": [
+      "scraping",
+      "scraping",
+      "scraping",
+      "scraping",
+      "scraping"
+    ],
+    "solution": "scraping",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_29",
+    "language": "english"
+  },
+  {
+    "prompt_id": "guillotine_sanitize__030",
+    "source_prompt_id": "guillo_30",
+    "category": "guillotine_sanitize",
+    "words": [
+      "present",
+      "present",
+      "present",
+      "present",
+      "present"
+    ],
+    "solution": "present",
+    "difficulty_note": "sanity_appaiato",
+    "meaning": "derivato dalla soluzione di guillo_30",
+    "language": "english"
+  }
+]

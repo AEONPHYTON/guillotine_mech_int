@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.idea/
+.ipynb_checkpoints/
+/outputs/
+/logs/
+/models_cache/
+config/paths.local.yaml

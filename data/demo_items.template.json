@@ -1,0 +1,15 @@
+[
+  {
+    "demo_id": "demo_01",
+    "words": ["", "", "", "", ""],
+    "solution": "",
+    "link_explanation": "",
+    "verified_by_author": false,
+    "checks": {
+      "solution_not_in_evaluation_set": null,
+      "no_clue_word_in_evaluation_clues": null,
+      "solution_single_token_gpt2": null,
+      "solution_single_token_gemma2": null
+    }
+  }
+]

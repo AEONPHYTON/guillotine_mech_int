@@ -1,0 +1,62 @@
+[
+  {
+    "demo_id": "demo_01",
+    "words": [
+      "snow",
+      "ice",
+      "winter",
+      "freezer",
+      "wind"
+    ],
+    "solution": "cold",
+    "part_of_speech": "adjective",
+    "link_explanation": "all five are associated with being cold",
+    "verified_by_author": true,
+    "checks": {
+      "solution_not_in_evaluation_set": true,
+      "no_clue_word_equal_to_an_evaluation_solution": true,
+      "solution_single_token_gpt2": null,
+      "solution_single_token_gemma2": null
+    }
+  },
+  {
+    "demo_id": "demo_02",
+    "words": [
+      "pen",
+      "paper",
+      "letter",
+      "author",
+      "keyboard"
+    ],
+    "solution": "write",
+    "part_of_speech": "verb",
+    "link_explanation": "all five are connected to the act of writing",
+    "verified_by_author": true,
+    "checks": {
+      "solution_not_in_evaluation_set": true,
+      "no_clue_word_equal_to_an_evaluation_solution": true,
+      "solution_single_token_gpt2": null,
+      "solution_single_token_gemma2": null
+    }
+  },
+  {
+    "demo_id": "demo_03",
+    "words": [
+      "keel",
+      "cleats",
+      "hull",
+      "rudder",
+      "cockpit"
+    ],
+    "solution": "boat",
+    "part_of_speech": "noun",
+    "link_explanation": "all five are parts of a boat",
+    "verified_by_author": true,
+    "checks": {
+      "solution_not_in_evaluation_set": true,
+      "no_clue_word_equal_to_an_evaluation_solution": true,
+      "solution_single_token_gpt2": null,
+      "solution_single_token_gemma2": null
+    }
+  }
+]
