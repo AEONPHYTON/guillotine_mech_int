@@ -1,0 +1,27 @@
+{
+  "model": "gpt2-small",
+  "done_now": 2,
+  "already_complete": 0,
+  "failed": 0,
+  "elapsed_s": 8.186999999999898,
+  "n_items": 2,
+  "meta": {
+    "git_hash": "975edc17da7a5f31f8ba954f31ad191cedbadb7b",
+    "git_dirty": false,
+    "versions": {
+      "python": "3.12.8",
+      "numpy": "2.4.4",
+      "h5py": "3.16.0",
+      "torch": "2.11.0+cu128",
+      "transformer_lens": "3.5.1",
+      "pandas": "3.0.5",
+      "pyarrow": "25.0.0",
+      "sae_lens": "6.46.1"
+    },
+    "seed_master": 42,
+    "device": "cuda",
+    "dtype": "float32",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "argv": "scripts/06_run_production.py --config config/study2_k100000.yaml --models gpt2-small --limit-items 2 --n-iterations 2000"
+  }
+}

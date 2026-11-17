@@ -19,6 +19,13 @@ prompt-variant alias keeps seeds, files and tracker apart from the production ru
 keeps the end-of-run summary from overwriting production_summary_<model>.json:
     python scripts/06_run_production.py --config config/study2_k100000.yaml --models gpt2-small --limit-items 2 --n-iterations 2000
     python scripts/06_run_production.py --config config/study2_k100000.yaml --models gpt2-xl
+
+tutti i modelli gpt tempo stimato 13 ore: 
+python scripts/06_run_production.py --config config/study2_k100000.yaml --models gpt2-xl gpt2-large gpt2-medium gpt2-small
+
+solo gemma tempo stimato 13 ore:
+python scripts/06_run_production.py --config config/study2_k100000.yaml --models gemma-2-2b
+
 """
 
 from __future__ import annotations

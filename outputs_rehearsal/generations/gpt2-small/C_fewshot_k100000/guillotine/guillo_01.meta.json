@@ -1,0 +1,41 @@
+{
+  "key": "gpt2-small__C_fewshot_k100000__guillotine__guillo_01",
+  "settings": {
+    "max_new_tokens": 5,
+    "micro_batch": 50,
+    "sampler_mode": "kv",
+    "n_iterations": 2000
+  },
+  "run": {
+    "git_hash": "975edc17da7a5f31f8ba954f31ad191cedbadb7b",
+    "git_dirty": false,
+    "versions": {
+      "python": "3.12.8",
+      "numpy": "2.4.4",
+      "h5py": "3.16.0",
+      "torch": "2.11.0+cu128",
+      "transformer_lens": "3.5.1",
+      "pandas": "3.0.5",
+      "pyarrow": "25.0.0",
+      "sae_lens": "6.46.1"
+    },
+    "seed_master": 42,
+    "device": "cuda",
+    "dtype": "float32",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "argv": "scripts/06_run_production.py --config config/study2_k100000.yaml --models gpt2-small --limit-items 2 --n-iterations 2000"
+  },
+  "timing": {
+    "status": "done",
+    "key": "gpt2-small__C_fewshot_k100000__guillotine__guillo_01",
+    "extraction": {
+      "forward_s": 0.4557147999985318,
+      "write_s": 0.13321459999860963,
+      "n_prompt_tokens": 103,
+      "lens_matches_output": true
+    },
+    "blocks_reused": 0,
+    "blocks_computed": 2,
+    "generation_s": 3.562911700000768
+  }
+}
