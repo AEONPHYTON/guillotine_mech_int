@@ -26,6 +26,7 @@ import os
 import platform
 import subprocess
 import sys
+from importlib import metadata
 from pathlib import Path
 
 import h5py
@@ -66,11 +67,14 @@ def _git(root: Path, *args: str) -> str:
 def run_metadata(root: Path, seed_master: int, device: str, dtype: str) -> dict:
     """Everything needed to say later which code and libraries produced a file."""
     versions = {"python": platform.python_version(), "numpy": np.__version__, "h5py": h5py.__version__}
-    for name in ("torch", "transformer_lens", "pandas", "pyarrow", "sae_lens"):
+    # Versions come from the installed distributions, not from `module.__version__`: transformer_lens has
+    # no such attribute, so every file of the first production run (Oct 2026) says "unknown" for it
+    # (the pinned version in requirements-lock.txt is 3.5.1).
+    for name, dist in (("torch", "torch"), ("transformer_lens", "transformer-lens"), ("pandas", "pandas"),
+                       ("pyarrow", "pyarrow"), ("sae_lens", "sae-lens")):
         try:
-            module = __import__(name)
-            versions[name] = getattr(module, "__version__", "unknown")
-        except Exception:
+            versions[name] = metadata.version(dist)
+        except metadata.PackageNotFoundError:
             versions[name] = "not installed"
     dirty = _git(root, "status", "--porcelain")
     return {"git_hash": _git(root, "rev-parse", "HEAD"), "git_dirty": bool(dirty and dirty != "unknown"),

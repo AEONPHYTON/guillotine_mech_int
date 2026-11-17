@@ -1,6 +1,7 @@
 # Studio 2 — Guillotine: guardare dentro i modelli
 ## Disegno, decisioni, controlli, starter pack e promemoria per Claude
 
+> **Aggiornamento v0.4 — 17 novembre 2026:** Fase 5 (produzione) completata il 22/10 sera per cinque modelli (gpt2-xl, gemma-2-2b, gpt2-large, gpt2-medium, gpt2-small), 60/60 item ciascuno, 0 falliti. Esito, provenienza e stato delle verifiche: sez. 4.9 e 16. **Nessun dato di produzione è stato ancora analizzato: H2–H6 restano non viste.**
 > Versione: **v0.3 — 22 ottobre 2026 (pomeriggio inoltrato)**: disegno + esiti delle Fasi 1–3 (pilota chiuso) + codice della Fase 4 scritto e provato su un mini-modello. v0.2 = pilota; v0.1 = bozza del mattino.
 > Autori: Luca A. Bianchini, con Claude
 > Stato: **disegno approvato da Luca per punti (colonna "Stato" della sez. 5); pilota chiuso; Fase 4: codice scritto, da eseguire su GPU con `scripts/05_phase4_one_item.py` (nessun risultato ancora).** Cosa resta aperto: sez. 16 e `docs/PILOTA_risultati_e_scelte_fase4.md`.
@@ -106,7 +107,7 @@ Lo Studio 1 (vecchio repo `D:\MechInt`) ha prodotto dati ingegneristicamente sol
 
 ### 4.2 Modelli
 - **Ondata 1:** `gpt2-xl` e `gemma-2-2b` (base). Entrambi in float32 (6 GB e 10 GB di pesi: stanno in 16 GB).
-- **Ondata 2 (solo dopo l'analisi dell'ondata 1, ognuno con una domanda dichiarata):** serie di scala. GPT-2 (small/medium/large/xl, stessi dati) ed eventualmente Pythia (stessa famiglia, stesso tokenizzatore). Pythia 6.9B in bfloat16, al limite dei 16 GB. Gemma 3 (270M/1B/4B) con i suoi SAE (Gemma Scope 2): compatibilità con TransformerLens **da verificare**.
+- **Ondata 2 (solo dopo l'analisi dell'ondata 1, ognuno con una domanda dichiarata):** serie di scala. GPT-2 (small/medium/large/xl, stessi dati) ed eventualmente Pythia (stessa famiglia, stesso tokenizzatore). Pythia 6.9B in bfloat16, al limite dei 16 GB. Gemma 3 (270M/1B/4B) con i suoi SAE (Gemma Scope 2): compatibilità con TransformerLens **da verificare**. **[v0.4]** Della serie GPT-2 è stata anticipata solo la *generazione* di small/medium/large (D28); l'analisi resta dopo quella dell'ondata 1. Pythia-2.8b non si carica con la versione installata di TransformerLens (vedi `deviazioni.md`).
 - Limite noto (disegno originale §2.7): si confrontano comportamento e ordinamenti, non circuiti tra architetture diverse. I SAE esistono solo su Gemma.
 
 ### 4.3 Prompt (4 varianti testate nel pilota; scelta fatta)
@@ -189,7 +190,29 @@ Codice nuovo (tutto in inglese, nel repo): `guillomi/sampling.py` (griglia da 15
 | C8 (10.000 estrazioni, token più probabili contro il binomiale al 95%) | 62/65 coperti (95%), 0 estrazioni fuori dal nucleo | 31/33 (94%; un falso 0/1 su un token con p = 1, errore del mio controllo di Wilson al bordo, corretto), 0 fuori |
 | C3 reale (SAE sulle attivazioni salvate contro SAE in un forward separato) | – | resid e attn: scarto **0.0**, stesso insieme di feature attive |
 
-Lettura: la macchina funziona sui modelli veri. Limiti: un solo item e una sola cella per C9 (identiche in quella cella, non è una prova generale); la copertura C8 attesa è ≈ 95% per token, 27/30 è compatibile; gpt2-xl ha ≈ 20 GB di attivazioni per 60 item e Gemma ≈ 13 GB (dipende dalla lunghezza del prompt). Il costo di Gemma veniva dall'ordinamento float64 dell'intero vocabolario (256k) per le celle con top_p < 1: ora `transform_logits` ordina solo i 4096 token più probabili (con ricalcolo completo per le righe molto piatte; equivalenza verificata da un test, vedi `deviazioni.md`). **Da rifare:** `05` su Gemma (e un controllo rapido su gpt2-xl) per misurare tempi e VRAM dopo l'accelerazione, con micro-batch 50.
+Lettura: la macchina funziona sui modelli veri. Limiti: un solo item e una sola cella per C9 (identiche in quella cella, non è una prova generale); la copertura C8 attesa è ≈ 95% per token, 27/30 è compatibile; gpt2-xl ha ≈ 20 GB di attivazioni per 60 item e Gemma ≈ 13 GB (dipende dalla lunghezza del prompt). Il costo di Gemma veniva dall'ordinamento float64 dell'intero vocabolario (256k) per le celle con top_p < 1: ora `transform_logits` ordina solo i 4096 token più probabili (con ricalcolo completo per le righe molto piatte; equivalenza verificata da un test, vedi `deviazioni.md`). **Da rifare:** `05` su Gemma (e un controllo rapido su gpt2-xl) per misurare tempi e VRAM dopo l'accelerazione, con micro-batch 50. **[v0.4] Fatto:** Gemma ≈ 1.57 s per cella, picco 16.6 GB su 17.1 GB (micro-batch 50, il minimo praticabile); `06` ora si ferma subito con un messaggio se la scheda finisce la memoria (nessun dato perso: si rilancia lo stesso comando).
+
+### 4.9 Esito della produzione (Fase 5) [v0.4]
+
+Eseguita da Luca il 22/10/2026 (sera) con `scripts/06_run_production.py`: 60/60 item per modello, 0 falliti, nessuna ripresa necessaria, tutte in float32, micro-batch 50, `max_new_tokens = 5`.
+
+| Modello | Durata | Righe (60 × 15.001) | Attivazioni HDF5 (≈) | Codice registrato nei file |
+|---|---|---|---|---|
+| gpt2-xl | 1 h 30 | 900.060 | 20 GB | `cee4c349`, `git_dirty: true` (vedi nota) |
+| gemma-2-2b | 3 h 55 | 900.060 | 12.7 GB | `8113269a`, pulito |
+| gpt2-large | 1 h 00 | 900.060 | 12 GB | `8113269a`, pulito |
+| gpt2-medium | 39 min | 900.060 | 6.4 GB | `8113269a`, pulito |
+| gpt2-small | 28 min | 900.060 | 2.5 GB | `8113269a`, pulito |
+
+Totale: 4.500.300 generazioni, ≈ 54 GB di attivazioni. I tempi coincidono con le stime di `05` (gpt2-xl 1.6 h stimate contro 1.5 h; Gemma 3.9 h contro 3.9 h).
+
+**Verifiche eseguite [V]:** (a) elenco dei file di tutti i modelli: 60 Parquet, 60 `.meta.json` e 60 HDF5 ciascuno, nessun file temporaneo; tracker con 60 chiavi; riepilogo 60 fatti, 0 falliti. (b) gpt2-xl: lettura completa dei 60 Parquet: 15.001 righe ciascuno, 900.060 seed tutti distinti, 5 token per riga; C8 su scala di produzione sulle celle T > 0 e top_p = 1: 757 celle con probabilità non estreme, 8 con p < 0.01 (attese ≈ 7.6) e 2 con p < 0.001 (attese ≈ 0.8); 143 celle con probabilità ≈ 0 o ≈ 1 senza alcuna discordanza. (c) **[17/11] `scripts/07_verify_production.py`, eseguito da Luca su tutti e cinque i modelli: nessun problema** (300 item su 300; 4.500.300 seed distinti; HDF5: attributo `complete`, hook dichiarati presenti con l'asse delle posizioni corretto, prompt salvato = prompt della configurazione; greedy = argmax dei logit salvati; probabilità analitica a T = 1 e top_p = 1 = softmax dei logit salvati; `micro_batch` 50 in tutti i `.meta.json`). C8 su scala di produzione, celle con p non estreme: p < 0.01 in 1 (small), 2 (medium), 3 (large), 8 (xl), 6 (Gemma) contro ≈ 7–8 attese per modello; p < 0.001 in 0, 0, 1, 2, 1; nessun evento impossibile in nessun modello. Il numero di rifiuti è *sotto* l'atteso in 4 modelli su 5: è la direzione attesa da un test binomiale esatto (conservativo con n = 100 e probabilità piccole), non un segnale di eccesso; nessuna deviazione verso l'alto. **Scansione `--deep` (NaN/inf in ogni dataset HDF5) eseguita la sera del 17/11: nessun problema.**
+
+**Cose da sapere sui metadati:**
+- `transformer_lens` risulta `"unknown"` in tutti i file perché la libreria non espone `__version__`; la versione installata è quella del lock (3.5.1) e `storage.py` è stato corretto per le corse future.
+- gpt2-xl riporta l'hash `cee4c349` ("first commit - pretest done", precedente al codice della Fase 4) con `git_dirty: true`. Il codice di produzione è stato committato subito dopo la corsa (`c024212`, 22/10 18:08 ora locale, "preparati sript per l'analisi degli item e fatti girare"): è un'inferenza dall'orario dei commit e dalla cronologia delle scritture, non dai file. Le altre quattro corse sono su `8113269a`, albero pulito.
+- **Dato visto (descrittivo, non entra in nessun criterio):** gpt2-xl a T = 0, il primo token coincide con la soluzione in 4 item guillotine su 30 e in 23 sanitize su 30.
+
 
 ---
 
@@ -225,8 +248,9 @@ Lettura: la macchina funziona sui modelli veri. Limiti: un solo item e una sola 
 | D25 | **[v0.3] [D]** D20 confermata: solo il SAE residuo entra nell'analisi pre-registrata (H5); attn, mlp_out e transcoder esplorativi. | Confermata da Luca il 22/10. |
 | D26 | **[v0.3] [D]** La corsa deve ripartire dall'ultima cosa salvata, non da capo. Realizzata con scritture atomiche, controlli di completezza e blocchi di temperatura (sez. 4.8). | Richiesta di Luca; vedi `deviazioni.md`. |
 | D27 | **[v0.3] [P]** `micro_batch`: gpt2-xl 50 (misurato), Gemma 50 (provvisorio, da rimisurare dopo l'accelerazione del nucleo); **ordine:** `05` su entrambi i modelli → decisione su micro-batch e tempi → `06`. | Evitare di scoprire dopo ore che la VRAM o i tempi non tornano. |
+| D28 | **[v0.4] [D]** Anticipata la sola *generazione* della serie GPT-2 (small, medium, large), stesso prompt e stessa griglia, per usare il tempo macchina libero; l'analisi segue quella dell'ondata 1. Domanda dichiarata prima dell'esecuzione: gli effetti di H1–H4 cambiano in modo monotono lungo small → medium → large → xl, a parità di famiglia e tokenizer? Nessuna ipotesi nuova. Gate H1 valutato a posteriori; un modello che lo fallisce si riporta come tale. Pythia-2.8b e i 7B esclusi. | Il rischio di "andare a pesca" riguarda l'analisi, non la generazione; la domanda è fissata prima di vedere i dati. Registrato in `deviazioni.md` (22/10). |
 
-*Stato delle decisioni [v0.2]:* D1–D14 approvate da Luca durante la sessione (D14 applicata, mai contestata). **Ancora aperte [v0.3]:** `micro_batch` definitivo (D27), conferma del flag `verified_by_author`. Chiuse il 22/10: `max_new_tokens` (D23), politica L0 (D24), D20 (D25).
+*Stato delle decisioni [v0.2]:* D1–D14 approvate da Luca durante la sessione (D14 applicata, mai contestata). **Ancora aperte [v0.4]:** conferma del flag `verified_by_author`. Chiuse il 22/10: `max_new_tokens` (D23), politica L0 (D24), D20 (D25), `micro_batch` (D27: 50 per tutti i modelli, misurato; C9 identico per 25/50/100 sui GPT-2 e su gpt2-xl).
 
 ---
 
@@ -263,7 +287,7 @@ Lettura: la macchina funziona sui modelli veri. Limiti: un solo item e una sola 
 | C8, C9 | **Eseguiti sul primo item [V, v0.3]** | C8: copertura 95% (gpt2-xl) e 94% (Gemma), 0 estrazioni fuori dal nucleo. C9: 100/100 righe identiche con micro-batch 25/50/100 e rilanciando la stessa cella, su una cella; da riverificare su più celle e item nella corsa di produzione (il confronto con la corsa vera si farà su H4) |
 | C10 | **Fatto** | 4 test verdi (a Luca e nel cloud) |
 | C11 | **Aperto** | fp16 contro fp32: Fase 4 (le corse sono tutte float32; il controllo documenta solo la differenza) |
-| C12, C13 | **Aperti** | Dopo le corse di produzione |
+| C12, C13 | **C12 superato (anche con `--deep`); C13 superato con una riserva [v0.4, 17/11]** | `scripts/07_verify_production.py` eseguito da Luca su tutti e cinque i modelli: 300 item su 300 senza problemi (15.001 righe e griglia esatta per item, 4.500.300 seed tutti distinti anche tra modelli, 5 token per riga, checksum ricalcolati, HDF5 completi con prompt salvato = prompt della configurazione, primo token greedy = argmax dei logit salvati, `p_first_token_solution` a T = 1 e top_p = 1 = softmax dei logit salvati, nessun file temporaneo, tracker e riepiloghi coerenti). **`--deep` eseguito il 17/11 sera (NaN/inf in ogni dataset HDF5): 300 item su 300 senza problemi, stessi conteggi informativi.** **Riserva C13:** `transformer_lens` risulta "unknown" in tutti i file; gpt2-xl riporta `cee4c349` con albero non committato (vedi sez. 4.9) |
 | C14 | **Parziale** | `pilot_meta_*.json` salva i testi dei prompt e `render_prompt` fallisce se resta una graffa non risolta; manca il test byte per byte prompt-file = prompt-tokenizzato |
 
 ---
@@ -331,7 +355,7 @@ Dettagli, rischi e scelte per la Fase 4: `docs/PILOTA_risultati_e_scelte_fase4.m
 | 6 | Analisi H2–H6, figure, tabelle | Claude + Luca | Notebook di analisi (poche ipotesi, nessuna "tabella da 13 feature") |
 | 7 | Articolo 2 | Luca + Claude | Bozza (sez. 14) |
 
-**Stato [v0.3]:** codice della Fase 4 scritto, provato sui modelli veri con `05` (sez. 4.8); resta da rimisurare Gemma dopo l'accelerazione del nucleo. Poi la Fase 5 (`06`). **Stato [v0.2]:** Fasi 0–3 completate il 22/10/2026 (codice del pilota e controlli: `guillomi/items.py`, `prompts.py`, `scoring.py`, `solution_variants.py`; `scripts/00`–`04`; `pytest` tutto verde secondo Luca: 14 test all'ultimo conteggio incollato, poi aggiunti il test one-shot e quello sulle varianti). **Prossima: Fase 4.** [v0.3] `max_new_tokens` e politica L0 sono ora confermati (D23, D24). Da fare: `05` su entrambi i modelli (tempi, VRAM, C3 reale, C8, C9, KV cache) e scelta del `micro_batch`.
+**Stato [v0.4]:** Fasi 0–5 completate (produzione del 22/10 sera, sez. 4.9) e verificate con `07` il 17/11. Prossime: fornire `item_accuracy_article1.csv`, poi Fase 6 (analisi H2–H6, un'ipotesi alla volta, a livello di item). **Stato [v0.3]:** codice della Fase 4 scritto, provato sui modelli veri con `05` (sez. 4.8); Gemma rimisurata dopo l'accelerazione del nucleo (1.57 s per cella). Poi la Fase 5 (`06`). **Stato [v0.2]:** Fasi 0–3 completate il 22/10/2026 (codice del pilota e controlli: `guillomi/items.py`, `prompts.py`, `scoring.py`, `solution_variants.py`; `scripts/00`–`04`; `pytest` tutto verde secondo Luca: 14 test all'ultimo conteggio incollato, poi aggiunti il test one-shot e quello sulle varianti). **Prossima: Fase 4.** [v0.3] `max_new_tokens` e politica L0 sono ora confermati (D23, D24). Da fare: `05` su entrambi i modelli (tempi, VRAM, C3 reale, C8, C9, KV cache) e scelta del `micro_batch`.
 
 Stima dei tempi: **non la fisso ora**; la fornisce il pilota. [v0.2] Il pilota misura solo il forward singolo (≈ 55 ms gpt2-xl, ≈ 100 ms Gemma per prompt, valori stampati dal pilota): il tempo del campionatore batchato **non è stato misurato** e non si stima da questo numero. Nota: la regola dello Studio 1 "ognuno gira la notte" resta valida; il vincolo non è il disco ma il tempo di generazione e la VRAM nei modelli ≥ 6.9B.
 
@@ -412,7 +436,7 @@ Note:
 
 ## 12. Starter pack: file pronti da copiare
 
-**[v0.2] Nota:** questa sezione è la fotografia di partenza (v0.1). I file vivi sono nel repo e sono divergenti in modo documentato (`config/study2.yaml` molto più ricco, `prompt_variants.yaml` con C1, `01_token_check.py` con la variante come scritta, ecc.); **in caso di dubbio vale il repo**. File aggiunti dopo lo starter pack: `data/demo_items.json`, `data/instrument_control.json` (v1), `data/instrument_control_qa.json` (v2), `data/generic_text_check.txt`, `guillomi/{items,prompts,scoring,solution_variants}.py`, `scripts/02_sae_check.py`, `scripts/03_pilot.py`, `scripts/04_instrument_check.py`, `tests/test_{scoring,prompts_items,solution_variants}.py`, `docs/PILOTA_risultati_e_scelte_fase4.md`. **[v0.3]** Fase 4: `guillomi/{sampling,generation,extraction,storage,pipeline}.py`, `scripts/05_phase4_one_item.py`, `scripts/06_run_production.py`, `tests/test_{sampling,storage,pipeline_resume}.py`.
+**[v0.2] Nota:** questa sezione è la fotografia di partenza (v0.1). I file vivi sono nel repo e sono divergenti in modo documentato (`config/study2.yaml` molto più ricco, `prompt_variants.yaml` con C1, `01_token_check.py` con la variante come scritta, ecc.); **in caso di dubbio vale il repo**. File aggiunti dopo lo starter pack: `data/demo_items.json`, `data/instrument_control.json` (v1), `data/instrument_control_qa.json` (v2), `data/generic_text_check.txt`, `guillomi/{items,prompts,scoring,solution_variants}.py`, `scripts/02_sae_check.py`, `scripts/03_pilot.py`, `scripts/04_instrument_check.py`, `tests/test_{scoring,prompts_items,solution_variants}.py`, `docs/PILOTA_risultati_e_scelte_fase4.md`. **[v0.3]** Fase 4: `guillomi/{sampling,generation,extraction,storage,pipeline}.py`, `scripts/05_phase4_one_item.py`, `scripts/06_run_production.py`, `tests/test_{sampling,storage,pipeline_resume}.py`. **[v0.4]** `scripts/07_verify_production.py` (verifica di integrità e coerenza tra HDF5 e Parquet, senza GPU).
 
 Tutti i file sono anche nello zip `GuillotineMI_starter.zip` allegato alla chat. Qui sotto il contenuto, perché questo documento resta la fonte unica. I file `requirements-lock.txt`, `config/models.yaml`, `data/guillotine.json` e `data/guillotine_sanitize.json` sono **copie dal vecchio progetto** (vedi sez. 13) e non si ripetono qui.
 
@@ -1061,6 +1085,7 @@ Struttura (stesso stile dell'articolo 1: RQ numerate, risultati e commenti insie
 - Contesto di Gemma 3 (ricordo 32k per i piccoli, 128k per i grandi): non controllato.
 - ~~Soglia H1~~ **[v0.2] confermata da Luca** (80%, top-5) prima del pilota.
 - **[v0.3]** ~~KV cache sui modelli reali~~ verificata (8/8 righe identiche) su un item. Non verificati: tempi di Gemma dopo l'accelerazione del nucleo; `micro_batch` di Gemma; comportamento su tutti i 60 item (prompt più lunghi, soluzioni multi-token).
+- **[v0.4]** Provenienza del codice di gpt2-xl: inferita dai commit, non dai file. Pythia-2.8b: non si carica (TransformerLens con transformers 5.14.1, `embed_out` assente); aggirabile con un alias, non provato.
 - **[v0.2]** Sensibilità all'ordine dei demo; tempo del campionatore batchato; `max_new_tokens`; logit di Gemma con softcap (si salvano come emessi); ipotesi "anti-copia" (è un'ipotesi, non un fatto).
 - Tabella dell'accuratezza per item dell'articolo 1: **non è nel Project**; la deve fornire Luca (ancora mancante al 22/10 sera).
 
@@ -1106,9 +1131,12 @@ La cartella nuova può essere in una conversazione senza il Project "MechInt" co
 - [x] Conferme di Luca (22/10): `max_new_tokens = 5`, politica L0, D20; prova su un item per i tempi
 - [x] **Fase 4, codice:** estrazione HDF5 con `complete` per ultimo, campionatore batchato con KV cache e generatore per riga, ripresa a blocchi, `05` e `06`; test verdi nel cloud
 - [x] **Fase 4, prima esecuzione di `05`** su gpt2-xl e Gemma-2-2b: KV cache = ricalcolo, C3 reale, C8, C9 superati; gpt2-xl ≈ 1.6 h; Gemma ≈ 7.8 h prima dell'accelerazione del nucleo
-- [ ] **Fase 4, da rifare:** `05` su Gemma (e gpt2-xl) dopo l'accelerazione, micro-batch 50; C11 (fp16/fp32) non fatto
-- [ ] Fase 5: corse di produzione gpt2-xl e Gemma-2-2b (C12–C13)
+- [x] **Fase 4, rifatta [v0.4]:** `05` su Gemma e gpt2-xl dopo l'accelerazione (Gemma 1.57 s/cella), micro-batch 50; `05` anche su gpt2-small/medium/large (tutti i controlli superati)
+- [ ] C11 (fp16/fp32): non fatto (le corse sono tutte float32; il controllo documenterebbe solo la differenza)
+- [x] **Fase 5 [v0.4]:** produzione completata il 22/10 sera per gpt2-xl, gemma-2-2b e (D28) gpt2-large/medium/small; 60/60 item, 0 falliti (sez. 4.9)
+- [x] **`07_verify_production.py` eseguito da Luca (17/11): nessun problema** su 5 modelli × 60 item; `--deep` eseguito la sera del 17/11, nessun problema
+- [ ] Committare `scripts/07_verify_production.py`, `guillomi/storage.py` e i documenti aggiornati
 - [ ] Fase 6: analisi H2–H6
 - [ ] Fase 7: articolo 2
 
-*Ultimo aggiornamento: 22/10/2026 — Fase 4: `05` eseguito su entrambi i modelli; accelerazione del nucleo applicata; prossima azione di Luca: rilanciare `python scripts/05_phase4_one_item.py --model gemma-2-2b`.*
+*Ultimo aggiornamento: 17/11/2026 — Fase 5 completata e verificata con `07` anche in modalità `--deep` (nessun problema, 5 modelli). Prossime azioni di Luca: committare, fornire `item_accuracy_article1.csv`, confermare `verified_by_author`; poi Fase 6.*
