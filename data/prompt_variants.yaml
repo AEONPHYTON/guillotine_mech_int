@@ -19,7 +19,7 @@ B_article_answer_cue:
     Clues: {w1}, {w2}, {w3}, {w4}, {w5}
     Answer:
 
-C_fewshot:
+C_fewshot: &c_fewshot
   note: "Compact few-shot: the format base models continue best. Needs 3 demo items outside the 30."
   template: |-
     Each line gives 5 clue words and the single word that connects all five (through common phrases, idioms, or shared concepts).
@@ -28,6 +28,14 @@ C_fewshot:
     Clues: {w1}, {w2}, {w3}, {w4}, {w5}
     Answer:
   demo_line: "Clues: {w1}, {w2}, {w3}, {w4}, {w5}\nAnswer: {solution}\n"
+
+C_fewshot_k100000:
+  # ALIAS of C_fewshot (same template, same demo_line, via YAML merge): the name is the only difference, and it
+  # enters the seed key and the file paths. Used by config/study2_k100000.yaml so that the long single-cell run
+  # does not reuse the seeds of the production run and does not write into its folders.
+  # tests/test_k100000_config.py checks that every rendered prompt is identical to C_fewshot.
+  <<: *c_fewshot
+  note: "Alias of C_fewshot for the 100 000-draw single-cell run (PIANO_ANALISI_M3.md, A7)."
 
 D_bare5:
   note: "Study-1 format with ALL 5 clues (control: isolates the effect of instructions/examples)."

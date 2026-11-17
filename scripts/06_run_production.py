@@ -13,6 +13,12 @@ Usage (project root, venv active, GPU free):
     python scripts/06_run_production.py --models gpt2-xl
     python scripts/06_run_production.py --models gemma-2-2b
     python scripts/06_run_production.py --models gpt2-xl --limit-items 2     # rehearsal into outputs_rehearsal/
+
+Long single-cell run (docs/PIANO_ANALISI_M3.md, A7): same script, dedicated configuration. Its own
+prompt-variant alias keeps seeds, files and tracker apart from the production run, and `output.summary_suffix`
+keeps the end-of-run summary from overwriting production_summary_<model>.json:
+    python scripts/06_run_production.py --config config/study2_k100000.yaml --models gpt2-small --limit-items 2 --n-iterations 2000
+    python scripts/06_run_production.py --config config/study2_k100000.yaml --models gpt2-xl
 """
 
 from __future__ import annotations
@@ -50,19 +56,29 @@ def main() -> None:
     ap.add_argument("--root", type=Path, default=Path("."))
     ap.add_argument("--config", type=Path, default=Path("config/study2.yaml"))
     ap.add_argument("--models", nargs="+", default=["gpt2-xl", "gemma-2-2b"])
-    ap.add_argument("--categories", nargs="+", default=["guillotine", "guillotine_sanitize"])
+    # Default = the categories of the configuration (study2.yaml lists both, so the production behaviour is unchanged;
+    # the single-cell configuration lists only guillotine, so a forgotten flag cannot start 30 useless items).
+    ap.add_argument("--categories", nargs="+", default=None)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--micro-batch", type=int, default=None)
     ap.add_argument("--limit-items", type=int, default=None, help="rehearsal: first N items per category, written to outputs_rehearsal/")
+    ap.add_argument("--n-iterations", type=int, default=None,
+                    help="rehearsal only: override sampling.n_iterations (needs --limit-items, so the shortened files go to outputs_rehearsal/)")
     args = ap.parse_args()
 
     cfg = yaml.safe_load((args.root / args.config).read_text(encoding="utf-8"))
+    if args.n_iterations:
+        if not args.limit_items:
+            # A shortened run in outputs/ would be flagged as damaged by the row-count check, and redone, on the real launch.
+            raise SystemExit("--n-iterations is for rehearsals: add --limit-items N. Nothing was started.")
+        cfg["sampling"]["n_iterations"] = args.n_iterations
+    categories = args.categories or cfg["items"]["categories"]
     out_root = args.root / ("outputs_rehearsal" if args.limit_items else "outputs")
     setup_logging(args.root / "logs", "production")
     variants = load_variants(args.root / cfg["prompt"]["variants_file"])
     demos_all = load_items(args.root / cfg["prompt"]["demonstrations_file"])
     demos = [next(d for d in demos_all if d["demo_id"] == i) for i in cfg["prompt"]["demonstrations_order"]]
-    items = {c: load_items(args.root / cfg["items"]["files"][c]) for c in args.categories}
+    items = {c: load_items(args.root / cfg["items"]["files"][c]) for c in categories}
     if args.limit_items:
         items = {c: v[:args.limit_items] for c, v in items.items()}
     n_total = sum(len(v) for v in items.values())
@@ -74,6 +90,8 @@ def main() -> None:
 
     from transformer_lens import HookedTransformer
 
+    # Empty for the production run. The single-cell run sets it so its summary has its own name.
+    summary_suffix = cfg.get("output", {}).get("summary_suffix", "")
     exit_code = 0
     for model_name in args.models:
         micro = args.micro_batch or cfg["sampling"]["micro_batch"][model_name]
@@ -127,7 +145,7 @@ def main() -> None:
         finally:
             write_json_atomic({"model": model_name, "done_now": done, "already_complete": skipped, "failed": failed,
                                "elapsed_s": time.monotonic() - t_start, "n_items": n_total, "meta": meta},
-                              out_root / f"production_summary_{model_name}.json")
+                              out_root / f"production_summary_{model_name}{summary_suffix}.json")
         seeds.verify_no_collisions()
         logger.info("[%s] finished in %s: %d new, %d already complete, %d failed.", model_name,
                     fmt(time.monotonic() - t_start), done, skipped, failed)
