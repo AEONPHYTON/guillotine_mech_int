@@ -7,3 +7,7 @@ __pycache__/
 /logs/
 /models_cache/
 config/paths.local.yaml
+.pytest_cache/
+
+roba_vecchia/
+Claude outputs/
